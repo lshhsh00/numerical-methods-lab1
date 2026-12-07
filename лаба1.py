@@ -117,23 +117,22 @@ plt.loglog(BS, times_iter, marker="s", label="count_iter")
 plt.loglog(BS, times_fastpow, marker="^", label="count_fastpow")
 
 
-# guide1 = []
-# for b in BS:
-#     guide1.append(times_iter[-1] * (b / BS[-1]) )
-# plt.loglog(BS, guide1, linestyle=":", color="black", label="ориентир: наклон 1")
-#
-#
-# guide2 = []
-# for b in BS:
-#     guide2.append(times_naive[-1] * (b / BS[-1]) ** 2)
-# plt.loglog(BS, guide2, linestyle="--", color="black", label="ориентир: наклон 2")
-#
-# plt.xlabel("b")
-# plt.ylabel("время, с")
-# plt.title("Зависимость времени от b (a = 2, c = 1)")
-# plt.legend()
-# plt.grid(True)
-# plt.savefig("time_loglog.png", dpi=200)
+guide1 = []
+for b in BS:
+    guide1.append(times_iter[-1] * (b / BS[-1]) )
+plt.loglog(BS, guide1, linestyle=":", color="black", label="ориентир: наклон 1")
+
+guide2 = []
+for b in BS:
+    guide2.append(times_naive[-1] * (b / BS[-1]) ** 2)
+plt.loglog(BS, guide2, linestyle="--", color="black", label="ориентир: наклон 2")
+
+plt.xlabel("b")
+plt.ylabel("время, с")
+plt.title("Зависимость времени от b (a = 2, c = 1)")
+plt.legend()
+plt.grid(True)
+plt.savefig("time_loglog.png", dpi=200)
 # plt.show()
 
 # for b in [7, 11, 13, 17]:
@@ -148,11 +147,12 @@ for b in [7, 11, 13, 17]:
     for a in [2, 3, 5]:
         for c in range(b):
             n = count_iter(a, b, c)
+            n_c_plus = count_iter(a, b, (c + 1) % b)
             n_a_plus = count_iter((a + 1) % b, b, c)
             n_a_minus = count_iter((a - 1) % b, b, c)
             n_b_plus = count_iter(a % (b + 1), b + 1, c % (b + 1))
             n_b_minus = count_iter(a % (b - 1), b - 1, c % (b - 1))
-            print(a, b, c, n, n_a_plus, n_a_minus, n_b_plus, n_b_minus)
+            print(a, b, c, n, n_c_plus, n_a_plus, n_a_minus, n_b_plus, n_b_minus)
 
 def neighbors(a, b, c):
     yield ((a + 1) % b, b, c)
